@@ -2,6 +2,19 @@
 
 Dashboard exploratório da base **CODE-15%**, com sete análises interativas sobre autorrelatos de Chagas, exames repetidos por paciente, transições de rótulo, idade, correlações e histogramas de atributos eletrocardiográficos. A aplicação usa FastAPI e serve as visualizações Plotly a partir de arquivos locais de métricas agregadas. Os rótulos do CODE-15% são autorrelatos.
 
+## Capturas do dashboard
+
+As duas capturas usam dados fictícios.
+
+![Página Distribuição, com gráficos de barras para os grupos com e sem autorrelato de Chagas](docs/img/distribuicao.png)
+
+<details>
+<summary>Ver a página Exames por Paciente</summary>
+
+![Página Exames por Paciente, com filtro de população e gráficos de frequência de exames](docs/img/exames-por-paciente.png)
+
+</details>
+
 ## Pré-processamento e relação com o CatBoost
 
 O dashboard analisa os atributos tabulares de ECG e os metadados usados na preparação dos experimentos da linha CatBoost. A preparação das métricas do dashboard cruza os exames do CODE-15% com tabelas de ECG processadas usando o identificador do exame. A partir da tabela de atributos e dos metadados, calcula distribuições, estatísticas por paciente e correlações com variáveis como idade, sexo e a classe de Chagas. Para as análises por paciente, a coorte com Chagas inclui quem teve pelo menos um autorrelato positivo. Nos histogramas D1–D4, a análise combina a classe binária de Chagas com critérios sobre QRS, PR, QT e o módulo da amplitude média da onda P em DII.
