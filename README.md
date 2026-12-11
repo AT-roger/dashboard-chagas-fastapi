@@ -4,7 +4,7 @@ Dashboard exploratório da base **CODE-15%**, com sete análises interativas sob
 
 ## Capturas do dashboard
 
-As duas capturas usam dados fictícios.
+As capturas usam dados fictícios.
 
 ![Página Distribuição, com gráficos de barras para os grupos com e sem autorrelato de Chagas](docs/img/distribuicao.png)
 
@@ -12,6 +12,13 @@ As duas capturas usam dados fictícios.
 <summary>Ver a página Exames por Paciente</summary>
 
 ![Página Exames por Paciente, com filtro de população e gráficos de frequência de exames](docs/img/exames-por-paciente.png)
+
+</details>
+
+<details>
+<summary>Ver a página Correlação por Idade</summary>
+
+![Página Correlação por Idade, com filtros e quatro mapas de calor por faixa etária](docs/img/correlacao-por-idade.png)
 
 </details>
 
