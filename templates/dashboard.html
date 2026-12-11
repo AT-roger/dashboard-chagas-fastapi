@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} · Análise de Chagas</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static-plotly.js" defer></script>
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">Análise de Chagas</a>
+    <nav aria-label="Análises do dashboard">
+      {% for slug, nome in paginas %}
+      <a href="/analises/{{ slug }}"{% if slug == analise %} aria-current="page"{% endif %}>{{ nome }}</a>
+      {% endfor %}
+    </nav>
+    <p class="dataset">Base de dados CODE-15%</p>
+  </aside>
+  <main data-analise="{{ analise }}">
+    <header>
+      <h1>{{ titulo }}</h1>
+      <p>{{ descricao }}</p>
+    </header>
+    {% if populacoes or ranking %}
+    <form class="filtros" method="get" aria-label="Filtros da análise">
+      {% if populacoes %}
+      <label>População
+        <select name="grupo">
+          {% for valor, rotulo in populacoes %}<option value="{{ valor }}">{{ rotulo }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      {% if variaveis %}
+      <label>Variável para o Top 5
+        <select name="variavel">
+          {% for valor in variaveis %}<option value="{{ valor }}">{{ valor }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      {% if ranking %}
+      <label>Ranking inicial
+        <input name="inicio" type="number" value="1" min="1" max="50" required>
+      </label>
+      <label>Ranking final
+        <input name="fim" type="number" value="15" min="1" max="51" required>
+      </label>
+      {% endif %}
+      <button type="submit">Aplicar filtros</button>
+    </form>
+    {% endif %}
+    {% if analise == 'idade' %}
+    <details class="metodologia">
+      <summary>Como funciona a análise por idade</summary>
+      <p>Os quartis dividem os dados de idade. Os intervalos do gráfico usam a regra de Sturges. A porcentagem em cada intervalo é o número de casos positivos dividido pelo total de casos.</p>
+    </details>
+    {% endif %}
+    <p id="status" role="status">Carregando análise…</p>
+    <noscript>Ative o JavaScript para visualizar os gráficos e usar os filtros.</noscript>
+    <div id="resultados" {% if analise in ('distribuicao', 'transicoes') %}class="resultados-grade"{% endif %}></div>
+  </main>
+</body>
+</html>

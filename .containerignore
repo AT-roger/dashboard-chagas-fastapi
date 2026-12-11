@@ -1,0 +1,11 @@
+**
+!Containerfile
+!requirements.txt
+!app.py
+!analises/
+!analises/*.py
+!templates/
+!templates/*.html
+!static/
+!static/*.css
+!static/*.js
